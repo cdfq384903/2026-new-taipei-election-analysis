@@ -202,6 +202,45 @@ def figure_04_scatter():
     save(fig, "fig04_migration_tpp_scatter.png")
 
 
+def figure_07_kmt_scatter():
+    data = pd.read_csv(PROCESSED / "phase10_education_election_panel.csv")
+    data = data[data["analysis10"] == True].copy()  # noqa: E712
+    data["kmt24"] = data["pk24"] / data["pv24"] * 100
+    districts = ["板橋區", "三重區", "新莊區", "蘆洲區", "五股區", "新店區", "永和區"]
+    fig, axes = plt.subplots(2, 4, figsize=(14, 8.4), sharex=False, sharey=True)
+    axes = axes.ravel()
+    for ax, district in zip(axes, districts):
+        z = data[data["district"] == district].dropna(subset=["mig_pre24", "kmt24"])
+        x = z["mig_pre24"].to_numpy()
+        y = z["kmt24"].to_numpy()
+        r = np.corrcoef(x, y)[0, 1]
+        ax.scatter(x, y, s=19, color=KMT, alpha=0.62, edgecolors="none")
+        if len(z) > 1 and np.ptp(x) > 0:
+            slope, intercept = np.polyfit(x, y, 1)
+            line_x = np.linspace(x.min(), x.max(), 100)
+            ax.plot(line_x, slope * line_x + intercept, color=ORANGE, linewidth=2)
+        ax.set_title(f"{district.replace('區', '')}  r={r:.3f}", fontsize=12, loc="left")
+        ax.grid(color=GRID, linewidth=0.7, alpha=0.65)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[-1].axis("off")
+    axes[-1].text(
+        0.05,
+        0.78,
+        "圖例\n\n每一點：一個里\n橘線：區內線性趨勢\nr：未控制其他變數的相關係數",
+        transform=axes[-1].transAxes,
+        va="top",
+        fontsize=12,
+        color=TEXT,
+        linespacing=1.6,
+    )
+    fig.suptitle("里級臺北淨移入強度與2024國民黨政黨票", x=0.07, ha="left", fontsize=16, fontweight="bold")
+    fig.supxlabel("截至2023年底的臺北淨移入強度（占2014年選舉人，百分點）")
+    fig.supylabel("2024國民黨政黨票率（占全部有效政黨票，%）")
+    fig.tight_layout(rect=[0.02, 0.04, 1, 0.94])
+    save(fig, "fig04b_migration_kmt_scatter.png")
+
+
 def figure_05_rmcg():
     data = pd.read_csv(PROCESSED / "phase14_five_elections_summary.csv")
     labels = {"five": "五個優勢研究區", "other": "其餘24區", "city": "全市"}
@@ -272,7 +311,8 @@ def main():
     figure_04_scatter()
     figure_05_rmcg()
     figure_06_shapley()
-    print(f"Generated 6 figures in {OUT}")
+    figure_07_kmt_scatter()
+    print(f"Generated 7 figures in {OUT}")
 
 
 if __name__ == "__main__":

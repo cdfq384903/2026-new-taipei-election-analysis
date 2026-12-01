@@ -70,3 +70,17 @@ white24            -0.025685  7.075101e-01
 edu108              0.066870  3.158753e-02
 edudelta            0.049017  5.787751e-01
 Selected checks PASS; no claim of full raw-data or causal verification.
+
+=== 2026-12-01 KMT migration add-on ===
+Sample: 478 complete villages in seven districts.
+Outcome: 2024 KMT party-list votes / all valid party-list votes (%).
+Exposure: Taipei net migration through 2023 / 2014 electorate (percentage points).
+District raw correlations: no district passed seven-test Holm correction.
+Age-controlled partial correlations: Luzhou r=0.468902, Holm p=0.036074;
+all other districts Holm p>0.05.
+KMT-W2: n=478, R2=0.964524662, migration beta=0.051343264,
+HC3 SE=0.036822787, p=0.163216762.
+Partial-correlation implementation reproduced the existing TPP results with
+maximum absolute differences < 3e-15. Manual WLS/HC3 and statsmodels agreed
+for the migration coefficient, standard error, p-value, and R2 (< 3e-14).
+KMT add-on checks PASS; Conley spatial covariance was not reconstructed.
