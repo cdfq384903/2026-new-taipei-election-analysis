@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large source archives are stored extracted in this repository.
+*.rar
+*.tar

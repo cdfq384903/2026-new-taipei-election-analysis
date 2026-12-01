@@ -1,0 +1,72 @@
+City totals reconcile (2014, 2018, 2026).
+2014: 29/29 district raw PDF candidate/valid totals match
+2018: 29/29 district raw PDF candidate/valid totals match
+2026: 29/29 district raw PDF candidate/valid totals match
+2010: raw council district aggregates match
+2014: raw council district aggregates match
+2018: raw council district aggregates match
+2022: raw council district aggregates match
+2026: raw council district aggregates match
+2012: raw party list district aggregates match
+2016: raw party list district aggregates match
+2020: raw party list district aggregates match
+2024: raw party list district aggregates match
+2022 raw mayor district candidate totals match.
+g Shapley totals [82104.128 40925.676  5792.294 -7966.099]
+k Shapley totals [85901.153 48523.843  6281.125 20546.879]
+research-five ['板橋區', '三重區', '新莊區', '蘆洲區', '五股區'] raw 14/26 76351 48510 standardized DPP margin change -35899.07769748381
+2014 standardized top-five ['三重區', '新莊區', '板橋區', '蘆洲區', '樹林區'] raw 14/26 79100 53529 standardized DPP margin change -33309.25907231214
+2014 standardized hard-five ['新店區', '中和區', '永和區', '淡水區', '汐止區'] raw 14/26 -105237 -116214 standardized DPP margin change 7428.685535695941
+ year scope  m_marginE  c_marginE  gapK_minus_G
+ 2010  five   4.280614   2.373965     -1.906650
+ 2010 other  -9.294246  -7.532709      1.761536
+ 2010  city  -3.679432  -3.435126      0.244307
+ 2014  five   5.900852   6.447726      0.546875
+ 2014 other  -5.416311   0.412670      5.828981
+ 2014  city  -0.777087   2.886610      3.663697
+ 2018  five  -2.244889  -1.919525      0.325364
+ 2018 other -13.536448 -11.427995      2.108453
+ 2018  city  -8.928510  -7.547713      1.380798
+ 2022  five  -9.207834   0.553944      9.761778
+ 2022 other -17.005225  -7.385705      9.619520
+ 2022  city -13.827126  -4.149624      9.677502
+ 2026  five   3.506451   7.744118      4.237667
+ 2026 other  -5.530245  -1.715992      3.814253
+ 2026  city  -1.890308   2.094494      3.984802
+W2 n 478 R2 0.8417978910502818
+                         beta         HC3_p
+Intercept           26.146273  7.439150e-45
+C(district)[T.五股區]  -0.601425  5.573823e-02
+C(district)[T.新店區]  -1.762010  2.180048e-09
+C(district)[T.新莊區]   0.125662  4.766984e-01
+C(district)[T.板橋區]  -0.748966  4.479192e-06
+C(district)[T.永和區]  -0.853216  1.042461e-02
+C(district)[T.蘆洲區]   0.345133  1.197373e-01
+mig_pre24            0.032753  3.462119e-02
+s20_29_11212        -0.037315  5.021083e-01
+s30_39_11212         0.266701  1.844824e-09
+s65_100_11212       -0.341738  7.594893e-32
+pr12                -0.025407  1.099123e-01
+edu112               0.015921  2.071874e-01
+S2 n 478 R2 0.6409590933925458
+                        beta         HC3_p
+Intercept          -0.997851  6.869688e-01
+C(district)[T.五股區] -0.249245  7.081996e-01
+C(district)[T.新店區] -0.329120  5.854049e-01
+C(district)[T.新莊區] -0.427639  1.568629e-01
+C(district)[T.板橋區] -0.862156  5.746944e-03
+C(district)[T.永和區] -0.502266  3.660874e-01
+C(district)[T.蘆洲區]  0.746306  5.966457e-02
+mig                -0.083961  1.448420e-01
+pr12               -0.188976  2.162550e-08
+mig:pr12           -0.002222  5.005439e-01
+growth              0.013264  2.939659e-01
+effdelta           -0.117152  2.133806e-05
+party_swing         0.334004  1.249646e-08
+d20_29              0.056219  4.282908e-01
+d30_39              0.015916  6.810295e-01
+d65_100             0.024264  7.252974e-01
+white24            -0.025685  7.075101e-01
+edu108              0.066870  3.158753e-02
+edudelta            0.049017  5.787751e-01
+Selected checks PASS; no claim of full raw-data or causal verification.

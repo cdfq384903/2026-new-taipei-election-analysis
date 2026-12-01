@@ -1,0 +1,2 @@
+# Preserve exact bytes: MANIFEST.csv verifies repository files with SHA-256.
+* -text
